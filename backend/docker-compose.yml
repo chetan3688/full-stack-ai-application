@@ -2,8 +2,8 @@ version: "3.8"
 
 services:
   app:
-    image: docker-username/fullstack-ai-backend
-    container_name: "fullstack-ai-backend"
+    image: chetan3688/full-stack-ai-application
+    container_name: "full-stack-ai-application"
     ports: 
       - "3000:3000"
     restart: always  

@@ -40,7 +40,7 @@ FROM node:22-bookworm-slim as Production
 WORKDIR /app
 
 # set production environment
-ENV NODE_ENV=production
+ENV NODE_ENV=production 
 
 # create non-root application user
 USER node
