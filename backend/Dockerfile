@@ -14,10 +14,10 @@ COPY package*.json ./
 RUN npm ci
 
 # copy prisma schema
-COPY prisma ./prisma/
+# COPY prisma ./prisma/
 
 # generate prisma client
-RUN npx prisma generate
+# RUN npx prisma generate
 
 # copy backend soure code
 COPY . .
@@ -42,8 +42,6 @@ WORKDIR /app
 # set production environment
 ENV NODE_ENV=production 
 
-# create non-root application user
-USER node
 
 # copy production dependencies
 COPY --from=build --chown=node:node /app/node_modules ./node_modules
@@ -54,11 +52,14 @@ COPY --from=build --chown=node:node /app/dist ./dist
 # copy package information 
 COPY --from=build --chown=node:node /app/package.json ./package.json
 
+# create non-root application user
+USER node
+
 # copy prisma schema
-COPY --from=build -chown=node:node /app/prisma ./prisma
+# COPY --from=build -chown=node:node /app/prisma ./prisma
 
 # expose prot
-EXPOSE 5000
+EXPOSE 3000
 
-$ start node.js application
-CMD["node", "dist/server.js"]
+# start node.js application
+CMD["node", "dist/index.js"]
