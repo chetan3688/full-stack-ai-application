@@ -3,7 +3,7 @@ const app = express();
 const port = process.env.PORT || 3000;
 
 app.use('/', ( _req: Request, res: Response) => {
-    res.send("Hellow world");
+    res.send("Hellow world backend running success");
 });
 
 app.listen(port, () => {
