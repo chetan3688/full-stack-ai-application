@@ -62,4 +62,4 @@ USER node
 EXPOSE 3000
 
 # start node.js application
-CMD["node", "dist/index.js"]
+CMD ["node", "dist/index.js"]

@@ -1,51 +1,45 @@
-name: "fullstack-ai-application"
+name: fullstack-ai-application
 
-on: 
-  push:   
+on:
+  push:
     branches: ["main"]
-    paths: 
+    paths:
       - "backend/**"
       - ".github/workflows/deploy.yml"
-    paths-ignore:
-      - "README.md"
 
 jobs:
-  build-and-push: 
-    runs-on: ubuntu-latest    
-    steps: 
+  build-and-push:
+    runs-on: ubuntu-latest
+    steps:
       - name: Checkout code
         uses: actions/checkout@v7
 
       - name: DockerHub Login
         uses: docker/login-action@v4
-        with: 
-          username: ${{ secret.DOCKERHUB_USERNAME }}
-          password: ${{ secret.DOCKERHUB_TOKEN }}
-      # - run: docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/fullstack-ai-backend ./backend    
-      # - run: docker push ${{ secrets.DOCKERHUB_USERNAME }}/fullstack-ai-backend
-      - name: Build Dockerfile
-        run: docker build -t ${{ secret.DOCKERHUB_USERNAME }}/fullstack-ai-backend 
+        with:
+          username: ${{ secrets.DOCKERHUB_USERNAME }}
+          password: ${{ secrets.DOCKERHUB_TOKEN }}
+
+      - name: Build Docker image
+        run: docker build -t ${{ secrets.DOCKERHUB_USERNAME }}/fullstack-ai-backend ./backend
 
       - name: Push to DockerHub
-        run: docker push ${{ secret.DOCKERHUB_USERNAME }}/fullstack-ai-backend     
+        run: docker push ${{ secrets.DOCKERHUB_USERNAME }}/fullstack-ai-backend
 
   deploy-ec2:
     needs: build-and-push
     runs-on: ubuntu-latest
-
-    steps: 
-      -name: Deploy to EC2 
-      uses: appleboy/ssh-action@v1
-      with:
-        host: ${{ secret.EC2_HOST }} 
-        username: ${{ secret.EC2_USER }}
-        key: ${{ secret.EC2_PRIVATE_KEY }}
-        script: |
-          set -e 
-          cd /home/ubuntu/full-stack-ai-application
-          git pull
-          cd backend
-          docker compose pull
-          docker compose up -d
-          
-
+    steps:
+      - name: Deploy to EC2
+        uses: appleboy/ssh-action@v1
+        with:
+          host: ${{ secrets.EC2_HOST }}
+          username: ${{ secrets.EC2_USER }}
+          key: ${{ secrets.EC2_PRIVATE_KEY }}
+          script: |
+            set -e
+            cd /home/ubuntu/full-stack-ai-application
+            git pull
+            cd backend
+            docker compose pull
+            docker compose up -d

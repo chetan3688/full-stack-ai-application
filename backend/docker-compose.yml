@@ -1,6 +1,6 @@
 services:
   app:
-    image: chetan3688/full-stack-ai-backend
+    image: chetan3688/fullstack-ai-backend
     container_name: "full-stack-ai-application"
     ports: 
       - "3000:3000"
